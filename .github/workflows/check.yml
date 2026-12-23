@@ -1,0 +1,10 @@
+# Checks that system488.org can import this repository, on each push.
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run https://system488.org/tools/check.py .

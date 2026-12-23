@@ -1,0 +1,26 @@
+system488: 1
+kind: part
+title: Cable staple
+summary: Holds a cable down against a plate or beam. One small print that pushes onto two friction pins.
+status: draft
+group: robots
+facts:
+  - { label: Fits, value: "Two pin holes, 2 units apart" }
+  - { label: Size, value: "3 × 1 units (23.6 × 7.6 mm), 11.6 mm high" }
+  - { label: Room for cable, value: "8.4 mm wide, 8 mm high" }
+  - { label: Mounts with, value: Friction pins }
+tags: [cable, clip]
+hardware:
+  - { item: "Friction pins, 2 units long", count: 2 }
+source: src/cable_staple.scad
+pieces:
+  - { id: staple, label: Cable staple, stl: assembly/staple.stl, colour: "#d9362b",
+      model: { scad: src/cable_staple.scad, set: { part: staple } } }
+  - { id: pins, label: Friction pins, note: "2, 2 units long", hardware: true, stl: assembly/pins.stl, colour: "#3b3e41",
+      model: { scad: src/cable_staple.scad, set: { part: pins } } }
+  - { id: plate, label: Beam, hardware: true, note: "An example of what it pins to", stl: assembly/plate.stl, colour: "#e8c547",
+      model: { scad: src/cable_staple.scad, set: { part: plate } } }
+  - { id: cable, label: Cable, hardware: true, note: "5 mm, as an example", stl: assembly/cable.stl, colour: "#2a2a2a",
+      model: { scad: src/cable_staple.scad, set: { part: cable } } }
+prints:
+  - { title: Cable staple, stl: [stl/cable_staple.stl], count: 1, note: "Bar down, no support" }

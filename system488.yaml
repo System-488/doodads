@@ -1,0 +1,8 @@
+system488: 1
+package:
+  title: Doodads
+  summary: Small printed parts that are useful on any robot and don't belong to one kit or mechanism.
+  licence: CC0-1.0
+  authors:
+    - name: The LEAGUE of Amazing Programmers
+      url: https://jointheleague.org
