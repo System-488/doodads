@@ -1,0 +1,20 @@
+system488: 1
+kind: part
+title: Tag hat
+summary: Carries an AprilTag label on top of a robot, pinned down. The label covers the whole top, with the tag's number on one side and the robot's name on the other.
+status: draft
+group: frames
+facts:
+  - { label: Fits, value: "Any plate with pin holes 8 units apart" }
+  - { label: Size, value: "9 × 7 units (71.6 × 55.6 mm), 9.6 mm high" }
+  - { label: Label, value: "2 1/8 × 4 in, cut to 70.6 mm long" }
+  - { label: Tag, value: "AprilTag 36h11, 48 mm" }
+  - { label: Mounts with, value: Friction pins }
+tags: [apriltag, tag, label, camera]
+hardware:
+  - { item: "Friction pins, 2 units long", count: 4 }
+  - { item: "Label, 2 1/8 × 4 in (Dymo 30323 or 99014)", count: 1 }
+source: src/tag_hat.scad
+prints:
+  - { title: Tag hat, stl: [stl/tag_hat.stl], note: "Print 1, label face down",
+      model: { scad: src/tag_hat.scad, set: { part: print } } }

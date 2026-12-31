@@ -1,7 +1,7 @@
 #!/bin/bash
 # Export every STL in this package from its source.
 #
-#   bash make.sh [item ...]     items: staple (default: all)
+#   bash make.sh [item ...]     items: staple tag_hat (default: all)
 #
 # parts/<item>/stl/       the prints, already turned the way they go on the printer
 # parts/<item>/assembly/  each piece in place, for the 3D view and drawings
@@ -26,13 +26,21 @@ out_png() {
       --colorscheme=Tomorrow "$@" "$src" 2>&1 | grep -iE '^error|warning:' | sed "s#^#$f: #" || true; echo "$f" ) &
 }
 
-for item in ${*:-staple}; do case $item in
+for item in ${*:-staple tag_hat}; do case $item in
 staple)
   d=parts/cable-staple; src=$d/src/cable_staple.scad
   out $d/stl/cable_staple.stl $src -D 'part="print"'
   for c in staple pins plate cable; do out $d/assembly/$c.stl $src -D "part=\"$c\""; done
   out_png $d/views/cable_staple_in_use.png $src 0,0,2,62,0,28,95 -D 'part="demo"'
   out_png $d/views/cable_staple_print.png $src 0,0,5,50,0,20,70 -D 'part="print"' ;;
+tag_hat)
+  d=parts/tag-hat; src=$d/src/tag_hat.scad
+  out $d/stl/tag_hat.stl $src -D 'part="print"'
+  for c in hat label ink pins plate; do out $d/assembly/$c.stl $src -D "part=\"$c\""; done
+  uv run $d/src/label.py 7:Rover -o $d/labels/example.pdf --png $d/views/label.png
+  out_png $d/views/tag_hat_on_robot.png $src 0,0,4,48,0,-28,230 -D 'part="demo"'
+  out_png $d/views/tag_hat_label_going_on.png $src 0,0,14,62,0,-28,260 -D 'part="demo"' -D lift=28
+  out_png $d/views/tag_hat_print.png $src 0,0,4,48,0,-28,210 -D 'part="print"' ;;
 *) echo "unknown item $item" >&2; exit 1 ;;
 esac; done
 wait

@@ -1,0 +1,17 @@
+# How to see this in 3D. The format is packages/view-format.md in the system488-spec repository.
+system488: 1
+from: [-0.5, -1.2, 1.1]
+axes:
+  y: "The tag's up is +Y"
+  z: Up
+pieces:
+  - { id: hat, label: Tag hat, note: "The holes open downward; the roof over them carries the label", stl: assembly/hat.stl, colour: "#3fae4a", explode: [0, 0, 18],
+      model: { scad: src/tag_hat.scad, set: { part: hat } } }
+  - { id: label, group: Label, label: Label, note: "2 1/8 × 4 in, cut at the dashed lines", hardware: true, stl: assembly/label.stl, colour: "#fbfbf8", explode: [0, 0, 40],
+      model: { scad: src/tag_hat.scad, set: { part: label } } }
+  - { id: ink, group: Label, label: "What is printed on it", note: "An example: tag 7, on a robot called Rover", hardware: true, stl: assembly/ink.stl, colour: "#111111", explode: [0, 0, 40],
+      model: { scad: src/tag_hat.scad, set: { part: ink } } }
+  - { id: pins, group: Buy, label: Friction pins, note: "4, 2 units long, one at each corner", hardware: true, stl: assembly/pins.stl, colour: "#3b3e41", explode: [0, 0, 9],
+      model: { scad: src/tag_hat.scad, set: { part: pins } } }
+  - { id: plate, group: The robot, label: A plate, hardware: true, stl: assembly/plate.stl, colour: "#e8c547",
+      model: { scad: src/tag_hat.scad, set: { part: plate } } }
