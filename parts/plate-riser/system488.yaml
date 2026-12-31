@@ -1,0 +1,33 @@
+system488: 1
+kind: part
+title: Plate riser
+summary: Holds a second 11 × 19 plate up over the robot's brick. With the hinge at the other end, the upper plate opens like a lid.
+status: proven
+group: frames
+facts:
+  - { label: Fits, value: "The edge columns of an 11 × 19 plate" }
+  - { label: Height, value: "7 units from plate to plate, or 8 for more room" }
+  - { label: Room under the beam, value: "48 mm (7 units) or 56 mm (8 units), 72.4 mm wide" }
+  - { label: Hinge, value: "Opens to about 98° and stays there" }
+  - { label: Mounts with, value: "Friction pins, 2-unit axles, axle pins" }
+tags: [plate, riser, hinge, lid]
+hardware:
+  - { item: "Friction pins, 2 units long (4 for each riser or hinge frame, 4 for the hinge bar)", count: 12 }
+  - { item: "Axles, 2 units long, for the hinge", count: 2 }
+  - { item: "Axle pins (a pin at one end, an axle at the other), for the end that lifts", count: 2 }
+source: src/plate_riser.scad
+prints:
+  - { title: "Riser, 7 units", stl: [stl/plate_riser_7.stl], note: "Holes up and through the face by turns",
+      model: { scad: src/plate_riser.scad, set: { part: print, height: 7 } } }
+  - { title: "Riser, 7 units, all holes up", stl: [stl/plate_riser_7_all_up.stl],
+      model: { scad: src/plate_riser.scad, set: { part: print, height: 7, top: up } } }
+  - { title: "Hinge frame, 7 units", stl: [stl/hinge_frame_7.stl], note: "Goes with a 7-unit riser and the hinge bar",
+      model: { scad: src/plate_riser.scad, set: { part: hinge_print, height: 7 } } }
+  - { title: Hinge bar, stl: [stl/hinge_bar.stl], note: "The same for both heights",
+      model: { scad: src/plate_riser.scad, set: { part: bar_print } } }
+  - { title: "Riser, 8 units", stl: [stl/plate_riser_8.stl], note: "Holes up and through the face by turns",
+      model: { scad: src/plate_riser.scad, set: { part: print, height: 8 } } }
+  - { title: "Riser, 8 units, all holes up", stl: [stl/plate_riser_8_all_up.stl],
+      model: { scad: src/plate_riser.scad, set: { part: print, height: 8, top: up } } }
+  - { title: "Hinge frame, 8 units", stl: [stl/hinge_frame_8.stl], note: "Goes with an 8-unit riser and the hinge bar",
+      model: { scad: src/plate_riser.scad, set: { part: hinge_print, height: 8 } } }

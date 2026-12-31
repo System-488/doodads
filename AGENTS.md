@@ -16,6 +16,7 @@ This folder is a System 488 package: small printed parts that are useful on any 
 | Item | Kind | What |
 |---|---|---|
 | [parts/cable-staple](parts/cable-staple/) | part | Holds a cable down, on two friction pins |
+| [parts/plate-riser](parts/plate-riser/) | part | Holds a second plate up over the brick, with a hinge so it opens like a lid |
 | [parts/tag-hat](parts/tag-hat/) | part | Carries an AprilTag label on top of a robot; to print labels, follow its [LABELS.md](parts/tag-hat/LABELS.md) |
 
 ## When you change something

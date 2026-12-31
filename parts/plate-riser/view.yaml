@@ -1,0 +1,29 @@
+# How to see this in 3D. The format is packages/view-format.md in the system488-spec repository.
+system488: 1
+from: [-1.2, -1.3, 0.7]
+axes:
+  y: "Back, toward the hinge, is +Y"
+  z: Up
+pieces:
+  - { id: riser, label: "Riser, 7 units", note: "Its beam's holes meet the holes in the plate's end row", stl: assembly/riser.stl, colour: "#b3202c",
+      model: { scad: src/plate_riser.scad, set: { part: riser } } }
+  - { id: frame, label: Hinge frame, note: "The same feet; its two posts hold the bar, with a crossbar below it", stl: assembly/frame.stl, colour: "#b3202c",
+      model: { scad: src/plate_riser.scad, set: { part: frame } } }
+  - { id: bar, label: Hinge bar, note: "Pinned under the upper plate's end row", stl: assembly/bar.stl, colour: "#3f7fd0", explode: [0, 0, 20],
+      model: { scad: src/plate_riser.scad, set: { part: bar } } }
+  - { id: axles, group: Buy, label: "Axles, 2 units", note: "2; tight in the bar, turning in the posts", hardware: true, stl: assembly/axles.stl, colour: "#222222",
+      model: { scad: src/plate_riser.scad, set: { part: axles } } }
+  - { id: stubs, group: Buy, label: Axle pins, note: "2, pin end down; the plate lifts off their axle ends", hardware: true, stl: assembly/stubs.stl, colour: "#c9b98f", explode: [0, 0, 10],
+      model: { scad: src/plate_riser.scad, set: { part: stubs } } }
+  - { id: pins, group: Buy, label: Friction pins, note: "12, 2 units long", hardware: true, stl: assembly/pins.stl, colour: "#3b3e41",
+      model: { scad: src/plate_riser.scad, set: { part: pins } } }
+  - { id: lower, group: The robot, label: Lower plate, hardware: true, stl: assembly/lower.stl, colour: "#e8c547", explode: [0, 0, -30],
+      model: { scad: src/plate_riser.scad, set: { part: lower } } }
+  - { id: upper, group: The robot, label: Upper plate, hardware: true, stl: assembly/upper.stl, colour: "#e8c547", explode: [0, 0, 40],
+      model: { scad: src/plate_riser.scad, set: { part: upper } } }
+  - { id: brick, group: The robot, label: Brick, note: "80 × 60 × 43.7 mm, lengthwise; only its outside size", hardware: true, stl: assembly/brick.stl, colour: "#eeeeea",
+      model: { scad: src/plate_riser.scad, set: { part: brick } } }
+  - { id: upper_open, group: Opened, label: "Upper plate, open", note: "Hide the shut one to see this", show: hidden, hardware: true, stl: assembly/upper_open.stl, colour: "#e8c547",
+      model: { scad: src/plate_riser.scad, set: { part: upper, open: 95 } } }
+  - { id: bar_open, group: Opened, label: "Hinge bar, open", show: hidden, stl: assembly/bar_open.stl, colour: "#3f7fd0",
+      model: { scad: src/plate_riser.scad, set: { part: bar, open: 95 } } }

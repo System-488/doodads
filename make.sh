@@ -1,7 +1,7 @@
 #!/bin/bash
 # Export every STL in this package from its source.
 #
-#   bash make.sh [item ...]     items: staple tag_hat (default: all)
+#   bash make.sh [item ...]     items: staple riser tag_hat (default: all)
 #
 # parts/<item>/stl/       the prints, already turned the way they go on the printer
 # parts/<item>/assembly/  each piece in place, for the 3D view and drawings
@@ -26,7 +26,7 @@ out_png() {
       --colorscheme=Tomorrow "$@" "$src" 2>&1 | grep -iE '^error|warning:' | sed "s#^#$f: #" || true; echo "$f" ) &
 }
 
-for item in ${*:-staple tag_hat}; do case $item in
+for item in ${*:-staple riser tag_hat}; do case $item in
 staple)
   d=parts/cable-staple; src=$d/src/cable_staple.scad
   out $d/stl/cable_staple.stl $src -D 'part="print"'
@@ -35,6 +35,22 @@ staple)
   out_png $d/views/cable_staple_in_use.png $src 16,0,2,62,0,28,135 -D 'part="demo"'
   out_png $d/views/cable_staple_print.png $src 0,0,5,50,0,20,70 -D 'part="print"'
   out_png $d/views/cable_staple_short_print.png $src 0,0,5,50,0,20,70 -D 'part="print"' -D 'size="short"' ;;
+riser)
+  d=parts/plate-riser; src=$d/src/plate_riser.scad
+  for h in 7 8; do
+    out $d/stl/plate_riser_$h.stl $src -D 'part="print"' -D height=$h
+    out $d/stl/plate_riser_${h}_all_up.stl $src -D 'part="print"' -D height=$h -D 'top="up"'
+    out $d/stl/hinge_frame_$h.stl $src -D 'part="hinge_print"' -D height=$h
+  done
+  out $d/stl/hinge_bar.stl $src -D 'part="bar_print"'
+  for c in riser frame bar axles pins stubs lower upper brick; do out $d/assembly/$c.stl $src -D "part=\"$c\""; done
+  for c in bar upper; do out $d/assembly/${c}_open.stl $src -D "part=\"$c\"" -D open=95; done
+  out_png $d/views/plate_riser_shut.png $src 0,76,28,68,0,40,420 -D 'part="demo"'
+  out_png $d/views/plate_riser_open.png $src 0,95,84,72,0,55,780 -D 'part="demo"' -D open=95
+  out_png $d/views/plate_riser_print.png $src 0,32,8,48,0,20,290 -D 'part="print"'
+  out_png $d/views/plate_riser_all_up_print.png $src 0,32,8,48,0,20,290 -D 'part="print"' -D 'top="up"'
+  out_png $d/views/hinge_frame_print.png $src 0,32,8,48,0,20,290 -D 'part="hinge_print"'
+  out_png $d/views/hinge_bar_print.png $src 0,0,4,48,0,20,200 -D 'part="bar_print"' ;;
 tag_hat)
   d=parts/tag-hat; src=$d/src/tag_hat.scad
   out $d/stl/tag_hat.stl $src -D 'part="print"'
