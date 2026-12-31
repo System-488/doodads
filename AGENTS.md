@@ -22,7 +22,7 @@ This folder is a System 488 package: small printed parts that are useful on any 
 
 1. Change the source, never an STL by hand.
 2. Run `bash make.sh <item>` (OpenSCAD 2026 or later, manifold backend).
-3. Check the exported STL: `uv run parts/cable-staple/src/check.py`. OpenSCAD can write a surface that is not closed without reporting an error.
+3. Check the exported STL: `uv run parts/<item>/src/check.py`. OpenSCAD can write a surface that is not closed without reporting an error.
 4. Update the item's `DESIGN.md` with what changed and why, and `README.md` and `system488.yaml` if what a builder sees changed.
 5. Check that the site can import it: `uv run https://system488.org/tools/check.py`.
 

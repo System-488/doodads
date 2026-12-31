@@ -1,26 +1,33 @@
 system488: 1
 kind: part
 title: Cable staple
-summary: Holds a cable down against a plate or beam. One small print that pushes onto two friction pins.
-status: draft
+summary: Holds a cable down against a plate or beam. One small print that pushes onto two friction pins, in two heights.
+status: proven
 group: robots
 facts:
   - { label: Fits, value: "Two pin holes, 2 units apart" }
-  - { label: Size, value: "3 × 1 units (23.6 × 7.6 mm), 11.6 mm high" }
-  - { label: Room for cable, value: "8.4 mm wide, 8 mm high" }
+  - { label: Size, value: "3 × 1 units (23.6 × 7.6 mm); tall 11.6 mm high, short 8.6 mm" }
+  - { label: Room for cable, value: "8.4 mm wide; tall 8 mm high, short 4 mm" }
   - { label: Mounts with, value: Friction pins }
 tags: [cable, clip]
 hardware:
-  - { item: "Friction pins, 2 units long", count: 2 }
+  - { item: "Friction pins, 2 units long (2 for each staple)", count: 2 }
 source: src/cable_staple.scad
 pieces:
-  - { id: staple, label: Cable staple, stl: assembly/staple.stl, colour: "#d9362b",
+  - { id: staple, label: Tall staple, note: "8 mm of room for the cable", stl: assembly/staple.stl, colour: "#d9362b",
       model: { scad: src/cable_staple.scad, set: { part: staple } } }
-  - { id: pins, label: Friction pins, note: "2, 2 units long", hardware: true, stl: assembly/pins.stl, colour: "#3b3e41",
+  - { id: staple_short, label: Short staple, note: "4 mm of room for the cable", stl: assembly/staple_short.stl, colour: "#2456c8",
+      model: { scad: src/cable_staple.scad, set: { part: staple_short } } }
+  - { id: pins, label: Friction pins, note: "2 for each staple, 2 units long", hardware: true, stl: assembly/pins.stl, colour: "#3b3e41",
       model: { scad: src/cable_staple.scad, set: { part: pins } } }
   - { id: plate, label: Beam, hardware: true, note: "An example of what it pins to", stl: assembly/plate.stl, colour: "#e8c547",
       model: { scad: src/cable_staple.scad, set: { part: plate } } }
   - { id: cable, label: Cable, hardware: true, note: "5 mm, as an example", stl: assembly/cable.stl, colour: "#2a2a2a",
       model: { scad: src/cable_staple.scad, set: { part: cable } } }
+  - { id: cable_thin, label: Thin cable, hardware: true, note: "3 mm, as an example", stl: assembly/cable_thin.stl, colour: "#2a2a2a",
+      model: { scad: src/cable_staple.scad, set: { part: cable_thin } } }
 prints:
-  - { title: Cable staple, stl: [stl/cable_staple.stl], count: 1, note: "Bar down, no support" }
+  - { title: Tall staple, stl: [stl/cable_staple.stl], count: 1, note: "8 mm of room. Bar down, no support",
+      model: { scad: src/cable_staple.scad, set: { part: print, size: tall } } }
+  - { title: Short staple, stl: [stl/cable_staple_short.stl], count: 1, note: "4 mm of room. Bar down, no support",
+      model: { scad: src/cable_staple.scad, set: { part: print, size: short } } }

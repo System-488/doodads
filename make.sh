@@ -30,9 +30,11 @@ for item in ${*:-staple tag_hat}; do case $item in
 staple)
   d=parts/cable-staple; src=$d/src/cable_staple.scad
   out $d/stl/cable_staple.stl $src -D 'part="print"'
-  for c in staple pins plate cable; do out $d/assembly/$c.stl $src -D "part=\"$c\""; done
-  out_png $d/views/cable_staple_in_use.png $src 0,0,2,62,0,28,95 -D 'part="demo"'
-  out_png $d/views/cable_staple_print.png $src 0,0,5,50,0,20,70 -D 'part="print"' ;;
+  out $d/stl/cable_staple_short.stl $src -D 'part="print"' -D 'size="short"'
+  for c in staple staple_short pins plate cable cable_thin; do out $d/assembly/$c.stl $src -D "part=\"$c\""; done
+  out_png $d/views/cable_staple_in_use.png $src 16,0,2,62,0,28,135 -D 'part="demo"'
+  out_png $d/views/cable_staple_print.png $src 0,0,5,50,0,20,70 -D 'part="print"'
+  out_png $d/views/cable_staple_short_print.png $src 0,0,5,50,0,20,70 -D 'part="print"' -D 'size="short"' ;;
 tag_hat)
   d=parts/tag-hat; src=$d/src/tag_hat.scad
   out $d/stl/tag_hat.stl $src -D 'part="print"'
