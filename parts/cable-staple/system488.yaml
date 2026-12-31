@@ -6,7 +6,7 @@ status: proven
 group: robots
 facts:
   - { label: Fits, value: "Two pin holes, 2 units apart" }
-  - { label: Size, value: "3 × 1 units (23.6 × 7.6 mm); tall 11.6 mm high, short 8.6 mm" }
+  - { label: Each staple, value: "3 × 1 units (23.6 × 7.6 mm); tall 11.6 mm high, short 8.6 mm" }
   - { label: Room for cable, value: "8.4 mm wide; tall 8 mm high, short 4 mm" }
   - { label: Mounts with, value: Friction pins }
 tags: [cable, clip]
